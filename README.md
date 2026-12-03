@@ -32,11 +32,13 @@ EgoProbe is a benchmark for memory in egocentric streaming video, measuring **ho
 - **EgoProbe-Base** measures long-range recall when no related events occur between the target event and the question.
 - **EgoProbe-Echo** measures whether models can recall the details of the target event when similar experiences intervene. Its answer choices include details from related events. In the two-turn setting, the first question asks whether the event happened. A Yes answer triggers a follow-up about a detail from the target event.
 
-## 1. Prepare the data
+## Evaluation
+
+### 1. Prepare the data
 
 Download the [EgoProbe dataset](https://huggingface.co/datasets/hkkkpang/EgoProbe) and follow the [data setup guide](data/README.md) to prepare the source videos and EgoLife index.
 
-## 2. Run evaluation
+### 2. Run evaluation
 
 For a local model, choose a [model configuration](evaluation/configs/) and set its data and model paths. Run the command below from the repository root, replacing `evaluation/configs/your_model.json` with the path to your configuration.
 
@@ -48,7 +50,7 @@ python -m evaluation.run_eval --config evaluation/configs/your_model.json
 
 See the corresponding [adapter directory](evaluation/adapters/) for model-specific setup and API run and scoring commands.
 
-## 3. Score the results
+### 3. Score the results
 
 For local models, pass the run directory specified by `output_dir` to the scoring script.
 
