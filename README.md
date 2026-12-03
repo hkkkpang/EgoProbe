@@ -38,40 +38,25 @@ Download the [EgoProbe dataset](https://huggingface.co/datasets/hkkkpang/EgoProb
 
 ## 2. Run evaluation
 
-Run the commands below from the repository root.
-
-**Local models.** Choose a [model configuration](evaluation/configs/) and follow the model's upstream installation instructions. EgoProbe's local runner uses PyAV and NumPy for video input.
-
-For [StreamForest](https://github.com/MCG-NJU/StreamForest), set `model.upstream_path`, `model.checkpoint_path`, and `model.vision_checkpoint_path` to your local checkout, [model weights](https://huggingface.co/MCG-NJU/StreamForest-Qwen2-7B), and [SigLIP weights](https://huggingface.co/google/siglip-so400m-patch14-384), respectively. If you choose EventMemAgent, follow its [service setup](evaluation/adapters/eventmemagent/README.md).
+For a local model, choose a [model configuration](evaluation/configs/) and set its data and model paths. Run the command below from the repository root, replacing `evaluation/configs/your_model.json` with the path to your configuration.
 
 ```bash
-python -m evaluation.run_eval --config evaluation/configs/streamforest.json
+python -m evaluation.run_eval --config evaluation/configs/your_model.json
 ```
 
-The default configuration evaluates QaEgo4D and EgoLife together, covering Base single-turn, Echo single-turn, and Echo two-turn tasks. The StreamForest example writes predictions to `runs/streamforest/predictions.jsonl`. To evaluate one source, set `selection.source` to `qaego4d` or `egolife`.
+`--config` tells the runner which model, data, and tasks to use. The full configurations cover both data sources and all three task groups. Set `selection.source` to `qaego4d` or `egolife` to run one source. The runner saves `predictions.jsonl` in the directory set by `output_dir`.
 
-**GPT and Gemini.** Install the [provider dependencies](evaluation/core/remote_eval/requirements.txt). Use [gpt.json](evaluation/configs/gpt.json) with `OPENAI_API_KEY` or [gemini.json](evaluation/configs/gemini.json) with `GEMINI_API_KEY`. The example runs GPT. For Gemini, replace `gpt` with `gemini` in the module and config names.
-
-```bash
-python -m evaluation.adapters.gpt prepare --config evaluation/configs/gpt.json
-python -m evaluation.adapters.gpt run --config evaluation/configs/gpt.json --allow-api
-```
+See the corresponding [adapter directory](evaluation/adapters/) for model-specific setup and API run and scoring commands.
 
 ## 3. Score the results
 
-For local models, pass the run directory to the scoring script.
+For local models, pass the run directory specified by `output_dir` to the scoring script.
 
 ```bash
-python -m evaluation.score_results score --run-dir runs/streamforest
+python -m evaluation.score_results score --run-dir path/to/run_directory
 ```
 
-The script writes `runs/streamforest/scores.json` with pooled and per-source results for single-turn and two-turn tasks.
-
-For GPT or Gemini, use the same provider module and configuration as in step 2. The scorer reads the saved predictions from the run directory specified in the configuration.
-
-```bash
-python -m evaluation.adapters.gpt score --config evaluation/configs/gpt.json
-```
+The script writes `scores.json` in that directory with pooled and per-source results for single-turn and two-turn tasks.
 
 ## Add a new model
 
