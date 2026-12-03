@@ -107,3 +107,29 @@ For example, with `evaluation/configs/my_model.json` and `output_dir` set to `..
 python -m evaluation.run_eval --config evaluation/configs/my_model.json
 python -m evaluation.score_results score --run-dir runs/my_model
 ```
+
+## Acknowledgments
+
+We thank the teams behind Ego4D for the source videos and timestamped narrations, QaEgo4D for the question-answer annotations on Ego4D videos, and EgoLife for the egocentric recordings, video descriptions, and QA annotations used to build EgoProbe. [Ego4D](https://ego4d-data.org/) · [QaEgo4D](https://github.com/lbaermann/qaego4d#using-the-dataset) · [EgoLife](https://huggingface.co/datasets/lmms-lab/EgoLife)
+
+## Citation
+
+If you use EgoProbe in your research, please cite the paper.
+
+```bibtex
+@misc{pang2026egoprobe,
+  title = {EgoProbe: Benchmarking Long-Range and Exact Memory in Streaming Egocentric Videos},
+  author = {Pang, Haokai and Fu, Yuqian and Wang, Yifei and Shen, Yujiao and Qian, Tianwen and Elhoseiny, Mohamed and Fu, Hongbo},
+  year = {2026},
+  eprint = {2610.17128},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2610.17128}
+}
+```
+
+## License
+
+Obtain source videos from their original providers and follow the applicable terms for source videos and annotations. [Ego4D access terms](https://ego4d-data.org/docs/start-here/) · [QaEgo4D access terms](https://github.com/lbaermann/qaego4d#using-the-dataset) · [EgoLife dataset card](https://huggingface.co/datasets/lmms-lab/EgoLife)
+
+Licensing for the EgoProbe evaluation code and benchmark annotations is pending.
