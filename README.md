@@ -1,5 +1,26 @@
 # EgoProbe: Benchmarking Long-Range and Exact Memory in Streaming Egocentric Videos
 
+<p align="center">
+  <strong>Haokai Pang</strong><sup>1*</sup>,
+  <strong>Yuqian Fu</strong><sup>2*&dagger;</sup>,
+  <strong>Yifei Wang</strong><sup>3</sup>,
+  <strong>Yujiao Shen</strong><sup>4</sup>,
+  <strong>Tianwen Qian</strong><sup>3</sup>,
+  <strong>Mohamed Elhoseiny</strong><sup>2</sup>,
+  <strong>Hongbo Fu</strong><sup>1</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup> HKUST &nbsp;&middot;&nbsp;
+  <sup>2</sup> KAUST &nbsp;&middot;&nbsp;
+  <sup>3</sup> ECNU &nbsp;&middot;&nbsp;
+  <sup>4</sup> NTU
+</p>
+
+<p align="center">
+  <sub><sup>*</sup> Equal contribution. &nbsp; <sup>&dagger;</sup> Corresponding author.</sub>
+</p>
+
 Paper · Project Page · Dataset
 
 ![EgoProbe teaser showing a target event, similar intervening events, and the Base and Echo tasks](assets/teaser.png)
