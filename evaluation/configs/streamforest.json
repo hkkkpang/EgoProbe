@@ -22,7 +22,7 @@
   },
   "model": {
     "adapter": "streamforest",
-    "upstream_path": "../models/upstream/StreamForest",
+    "upstream_path": "../models/repos/StreamForest",
     "checkpoint_path": "../models/weights/StreamForest-Qwen2-7B",
     "vision_checkpoint_path": "../models/weights/siglip-so400m-patch14-384",
     "device": "cuda:0",

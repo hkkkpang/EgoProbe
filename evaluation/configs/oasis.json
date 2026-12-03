@@ -23,7 +23,7 @@
   "model": {
     "adapter": "oasis",
     "frame_cache_policy": "native_resized_uint8",
-    "upstream_path": "../models/upstream/OASIS",
+    "upstream_path": "../models/repos/OASIS",
     "checkpoint_path": "../models/weights/Qwen3-VL-8B-Instruct",
     "embedding_checkpoint_path": "../models/weights/Qwen3-Embedding-0.6B",
     "device": "cuda:0"

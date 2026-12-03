@@ -10,7 +10,7 @@ The launcher starts OCR, detection, and captioning, runs the evaluation when the
 
 The launcher accepts the [same subset flags](../../../README.md#2-run-evaluation) and `--output-dir` as the standard evaluation command.
 
-The [default configuration](../../configs/eventmemagent.json) looks for the upstream checkout in `evaluation/models/upstream/EventMemAgent` and the following checkpoints in `evaluation/models/weights/`.
+The [default configuration](../../configs/eventmemagent.json) looks for the upstream checkout in `evaluation/models/repos/EventMemAgent` and the following checkpoints in `evaluation/models/weights/`.
 
 | Checkpoint | Local directory name |
 | --- | --- |

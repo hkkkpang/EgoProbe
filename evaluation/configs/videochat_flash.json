@@ -19,7 +19,7 @@
   },
   "model": {
     "adapter": "videochat_flash",
-    "upstream_path": "../models/upstream/VideoChat-Flash",
+    "upstream_path": "../models/repos/VideoChat-Flash",
     "checkpoint_path": "../models/weights/VideoChat-Flash-Qwen2-7B_res448",
     "device": "cuda:0",
     "dtype": "bfloat16",

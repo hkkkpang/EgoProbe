@@ -19,7 +19,7 @@
   },
   "model": {
     "adapter": "eventmemagent",
-    "upstream_path": "../models/upstream/EventMemAgent",
+    "upstream_path": "../models/repos/EventMemAgent",
     "checkpoint_path": "../models/weights/EventMemAgent-8B",
     "embedding_checkpoint_path": "../models/weights/Qwen3-Embedding-0.6B",
     "attention_backend": "native",

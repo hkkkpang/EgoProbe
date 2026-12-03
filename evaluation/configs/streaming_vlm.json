@@ -22,7 +22,7 @@
   },
   "model": {
     "adapter": "streaming_vlm",
-    "upstream_path": "../models/upstream/StreamingVLM",
+    "upstream_path": "../models/repos/StreamingVLM",
     "checkpoint_path": "../models/weights/StreamingVLM",
     "device": "cuda:0",
     "dtype": "bfloat16",
