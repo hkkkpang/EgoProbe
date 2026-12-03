@@ -52,20 +52,11 @@ python -m evaluation.run_eval --config evaluation/configs/your_model.json
 
 `--config` specifies the model, data paths, and tasks. A full run covers both data sources and evaluates Base single-turn, Echo single-turn, and Echo two-turn tasks in one run. Each task has an isolated answer context, even when several tasks share the same video observations. The two turns of a dialogue share that dialogue's history.
 
-**Run a subset.** Copy your model configuration within `evaluation/configs/` and set `selection.subset` and `selection.qa_format` in the copy.
-
-| Tasks to run | `selection.subset` | `selection.qa_format` |
-| --- | --- | --- |
-| Base only | `clean` | `single_turn` |
-| Echo only, both formats | `occurrence` | `mixed` |
-| Echo single-turn only | `occurrence` | `single_turn` |
-| Echo two-turn only | `occurrence` | `multi_turn` |
-| Base and Echo single-turn | `all` | `single_turn` |
-
-To run both Echo formats, save a configuration with `occurrence` and `mixed` as `evaluation/configs/echo_only.json` and pass it to the runner.
+**Run a subset.** Pass `--subset base`, `--subset echo`, or `--subset all`. Use `--qa-format single_turn`, `--qa-format multi_turn`, or `--qa-format mixed` for both formats. Omitted flags use the settings in your configuration. The command below runs only Echo's two-turn dialogues.
 
 ```bash
-python -m evaluation.run_eval --config evaluation/configs/echo_only.json --output-dir runs/echo_only
+python -m evaluation.run_eval --config evaluation/configs/your_model.json \
+  --subset echo --qa-format multi_turn --output-dir runs/echo_multi_turn
 ```
 
 Set `selection.source` to `qaego4d` or `egolife` to restrict the run to one data source. The runner saves `predictions.jsonl` in the configured `output_dir` or the directory passed with `--output-dir`.

@@ -1,12 +1,15 @@
 """Public CLI and adapter lookup remain stable after module relocation."""
+import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 from evaluation.adapters.factory import adapter_class
 from evaluation.core.config import load_config
 from evaluation.adapters.streaming_vlm.adapter import StreamingVLMAdapter
+from evaluation.tests.test_multi_turn import multi_package
 
 
 class EntrypointTests(unittest.TestCase):
@@ -32,6 +35,26 @@ class EntrypointTests(unittest.TestCase):
                 self.assertEqual(config['selection']['source'], 'all')
                 self.assertEqual(set(config['media_roots']), {'qaego4d_video', 'egolife_video'})
                 self.assertTrue(adapter_class(config['model']['adapter']).supports_multi_turn)
+
+    def test_run_eval_cli_selects_echo_dialogues(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dialogue, _ = multi_package(root)
+            config = root / 'config.json'
+            original = json.dumps({'package_path': 'multi', 'output_dir': 'run',
+                                   'selection': {'subset': 'clean', 'qa_format': 'single_turn'}})
+            config.write_text(original)
+            command = [sys.executable, '-m', 'evaluation.run_eval', '--config', str(config), '--dry-run']
+            result = subprocess.run([*command, '--subset', 'echo', '--qa-format', 'multi_turn'],
+                                    capture_output=True, text=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['sample_ids'], [dialogue['sample_id']])
+            self.assertEqual(config.read_text(), original)
+
+            result = subprocess.run([*command, '--subset', 'base', '--qa-format', 'multi_turn'],
+                                    capture_output=True, text=True, timeout=20)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn('Base contains only single-turn tasks', result.stderr)
 
     def test_adapter_factory(self):
         self.assertIs(adapter_class('streaming_vlm'), StreamingVLMAdapter)

@@ -5,6 +5,9 @@ import math
 from pathlib import Path
 
 
+_SUBSET_NAMES = {'all': 'all', 'base': 'clean', 'echo': 'occurrence'}
+_QA_FORMATS = ('single_turn', 'multi_turn', 'mixed')
+
 DEFAULTS = {
     'package_path': None,
     'output_dir': None,
@@ -102,6 +105,26 @@ def load_config(path):
     return config
 
 
+def add_selection_arguments(parser):
+    parser.add_argument('--subset', choices=tuple(_SUBSET_NAMES),
+                        help='Override the task subset in the configuration')
+    parser.add_argument('--qa-format', choices=_QA_FORMATS,
+                        help='Override the question format; mixed includes both formats')
+
+
+def apply_selection_overrides(config, *, subset=None, qa_format=None):
+    if subset is None and qa_format is None:
+        return
+    selection = config['selection']
+    if subset is not None:
+        selection['subset'] = _SUBSET_NAMES[subset]
+    if qa_format is not None:
+        selection['qa_format'] = qa_format
+    if selection['subset'] == 'clean' and selection['qa_format'] == 'multi_turn':
+        raise ValueError('Base contains only single-turn tasks. Use --qa-format single_turn or select Echo.')
+    validate_config(config)
+
+
 def validate_config(config):
     c = config.get('checkpoint', DEFAULTS['checkpoint'])
     if type(c.get('keep_final_for_audit', False)) is not bool:
@@ -119,8 +142,8 @@ def validate_config(config):
     if c['enabled'] and config['protocol']['reset_per_task']:
         raise ValueError('Checkpoint supports continuous stream mode only')
     s, p, m = config['selection'], config['protocol'], config['model']
-    if (s['source'] not in ('qaego4d', 'egolife', 'all') or s['qa_format'] not in ('single_turn', 'multi_turn', 'mixed')
-            or s['subset'] not in ('occurrence', 'clean', 'all')):
+    if (s['source'] not in ('qaego4d', 'egolife', 'all') or s['qa_format'] not in _QA_FORMATS
+            or s['subset'] not in _SUBSET_NAMES.values()):
         raise ValueError('Choose qaego4d, egolife, or all, a QA format, and a supported subset')
     if s['qa_format'] == 'mixed' and p['reset_per_task']:
         raise ValueError('Mixed evaluation requires shared continuous observation')

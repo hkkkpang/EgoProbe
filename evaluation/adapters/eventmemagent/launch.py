@@ -15,7 +15,7 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 
-from evaluation.core.config import load_config
+from evaluation.core.config import add_selection_arguments, apply_selection_overrides, load_config
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -188,6 +188,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, default=ROOT / 'evaluation/configs/eventmemagent.json',
                         help='Evaluation config (default: evaluation/configs/eventmemagent.json)')
+    add_selection_arguments(parser)
+    parser.add_argument('--output-dir', type=Path, help='Override the evaluation output directory')
     parser.add_argument('--weights-dir', type=Path,
                         help='Directory containing the three service checkpoints; defaults to the policy checkpoint parent')
     parser.add_argument('--startup-timeout', type=float, default=900, help='Seconds to wait per service (default: 900)')
@@ -198,6 +200,7 @@ def main(argv=None):
             raise ValueError('--startup-timeout must be a positive number')
         config_path = args.config.expanduser().resolve()
         config = load_config(config_path)
+        apply_selection_overrides(config, subset=args.subset, qa_format=args.qa_format)
         model = config['model']
         if model['adapter'] != 'eventmemagent':
             raise ValueError('Select an EventMemAgent configuration')
@@ -207,9 +210,10 @@ def main(argv=None):
         for key in ('upstream_path', 'checkpoint_path', 'embedding_checkpoint_path'):
             if not model[key] or not Path(model[key]).is_dir():
                 raise ValueError(f'Set model.{key} to an existing directory')
-        if not config['output_dir']:
+        output_dir = args.output_dir.expanduser().resolve() if args.output_dir else config['output_dir']
+        if not output_dir:
             raise ValueError('Set output_dir in the evaluation configuration')
-        output = Path(config['output_dir'])
+        output = Path(output_dir)
         if args.resume and not (output / 'run_manifest.json').is_file():
             raise ValueError(f'No run to resume at {output}')
         if not args.resume and output.exists():
@@ -225,6 +229,12 @@ def main(argv=None):
         logs = Path(tempfile.mkdtemp(prefix='attempt-', dir=log_root))
         print(f'Service logs: {logs}', flush=True)
         evaluation = [sys.executable, '-u', '-m', 'evaluation.run_eval', '--config', str(config_path)]
+        if args.subset is not None:
+            evaluation.extend(['--subset', args.subset])
+        if args.qa_format is not None:
+            evaluation.extend(['--qa-format', args.qa_format])
+        if args.output_dir is not None:
+            evaluation.extend(['--output-dir', str(output)])
         if args.resume:
             evaluation.append('--resume')
         return supervise(services, evaluation, Path(model['upstream_path']), logs, args.startup_timeout)

@@ -1,4 +1,5 @@
 import io
+import json
 import os
 from pathlib import Path
 import signal
@@ -48,6 +49,26 @@ class LauncherTests(unittest.TestCase):
             response.status = 200
             connection.return_value.getresponse.return_value = response
             self.assertTrue(launch.service_ready(service))
+
+    def test_launcher_forwards_selection_and_output_overrides(self):
+        config = json.loads((launch.ROOT / 'evaluation/configs/eventmemagent.json').read_text())
+        for key in ('upstream_path', 'checkpoint_path', 'embedding_checkpoint_path'):
+            config['model'][key] = str(self.root)
+        config['output_dir'] = str(self.root / 'existing')
+        Path(config['output_dir']).mkdir()
+        config_path = self.root / 'config.json'
+        config_path.write_text(json.dumps(config))
+        output = (self.root / 'echo').resolve()
+        with (patch.object(launch, 'build_services', return_value=[]),
+              patch.object(launch, 'check_ports'), patch.object(launch.subprocess, 'run'),
+              patch.object(launch, 'supervise', return_value=0) as supervise):
+            self.assertEqual(launch.main(['--config', str(config_path), '--subset', 'echo',
+                                          '--qa-format', 'multi_turn', '--output-dir', str(output)]), 0)
+        _, evaluation, _, logs, _ = supervise.call_args.args
+        self.assertEqual(evaluation, [sys.executable, '-u', '-m', 'evaluation.run_eval',
+                                      '--config', str(config_path.resolve()), '--subset', 'echo',
+                                      '--qa-format', 'multi_turn', '--output-dir', str(output)])
+        self.assertEqual(logs.parent, output.with_name('echo_services'))
 
     def _run_supervisor(self, wait, exit_code=0):
         events = []

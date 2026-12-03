@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from evaluation.core.config import load_config
+from evaluation.core.config import add_selection_arguments, apply_selection_overrides, load_config
 from evaluation.data.tasks import prepare_tasks
 from evaluation.core.runner import run
 from evaluation.core.checkpoint import checkpoint_directory
@@ -13,6 +13,7 @@ from evaluation.data.egolife_index import required_paths
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', required=True)
+    add_selection_arguments(parser)
     parser.add_argument('--dry-run', action='store_true', help='Validate/select data and inspect paths; no model or decoding')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--execution-scope', help='Fixed stream ownership file; does not change checkpoint identity')
@@ -21,6 +22,10 @@ def main():
     parser.add_argument('--completion-report', help='Supervisor handshake after run returns; not a checkpoint')
     args = parser.parse_args()
     config = load_config(args.config)
+    try:
+        apply_selection_overrides(config, subset=args.subset, qa_format=args.qa_format)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.output_dir:
         config['output_dir'] = str(Path(args.output_dir).resolve())
     if args.checkpoint_dir:
