@@ -34,18 +34,11 @@ EgoProbe is a benchmark for memory in egocentric streaming video, measuring **ho
 
 ## 1. Prepare the data
 
-Run the commands below from the repository root.
-
-Download the benchmark annotations from Hugging Face.
-
-```bash
-hf download hkkkpang/EgoProbe questions.jsonl annotations.jsonl streams.jsonl \
-  --repo-type dataset --local-dir data/benchmark
-```
-
-For a full evaluation, prepare the full-length Ego4D videos referenced by QaEgo4D and the `A1_JAKE` video tree from EgoLife. The [data setup guide](data/README.md) shows where to put the videos and how to build the EgoLife media index. If you already have the videos, point `media_roots` in your configuration to your local copies.
+Download the [EgoProbe dataset](https://huggingface.co/datasets/hkkkpang/EgoProbe) and follow the [data setup guide](data/README.md) to prepare the source videos and EgoLife index.
 
 ## 2. Run evaluation
+
+Run the commands below from the repository root.
 
 **Local models.** Choose a [model configuration](evaluation/configs/) and follow the model's upstream installation instructions. EgoProbe's local runner uses PyAV and NumPy for video input.
 
