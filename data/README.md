@@ -56,12 +56,4 @@ The [overlap resolution](egolife_overlap_resolutions_v1.json) keeps the longer o
 
 ## 3. Check the evaluation configuration
 
-Paths in a run configuration are relative to that file. If you store data elsewhere, update `package_path`, `media_roots`, and `media_index_path` as needed. Keep copies of configurations under [`evaluation/configs/`](../evaluation/configs/) so their relative paths still work.
-
-The default configurations select both sources and all three task groups. Set `selection.source` to `qaego4d` or `egolife` to use one source. To try a particular task, set `selection.sample_ids` to a list of IDs from `questions.jsonl`, such as `["echo_0034_st"]` for one QaEgo4D question.
-
-```bash
-python3 -m evaluation.run_eval --config evaluation/configs/streamforest.json --dry-run
-```
-
-The dry run checks the selected tasks and reports missing media in `missing_video_paths` without loading model weights or decoding video. When the paths resolve, see the [evaluation Quickstart](../README.md#quickstart) for inference and scoring.
+If you store the benchmark files, videos, or EgoLife index elsewhere, update `package_path`, `media_roots`, and `media_index_path` as needed. Relative paths are resolved from the configuration file. See the [Quickstart](../README.md#quickstart) to check the setup and run evaluation.
