@@ -81,7 +81,7 @@ python -m evaluation.run_eval --config evaluation/configs/your_model.json \
 
 Set `selection.source` to `qaego4d` or `egolife` to restrict the run to one data source. The runner saves `predictions.jsonl` in the configured `output_dir` or the directory passed with `--output-dir`.
 
-See the corresponding [adapter directory](evaluation/adapters/) for model-specific setup and API run and scoring commands.
+Follow the [model setup guide](evaluation/adapters/README.md) to find the instructions for your model.
 
 ### 3. Score the results
 
