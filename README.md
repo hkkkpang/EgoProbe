@@ -21,7 +21,13 @@
   <sub><sup>*</sup> Equal contribution. &nbsp; <sup>&dagger;</sup> Corresponding author.</sub>
 </p>
 
-Paper · Project Page · Dataset
+<p align="center">
+  <a href="https://arxiv.org/abs/2610.17128">📄 <strong>Paper</strong></a>
+  &nbsp;·&nbsp;
+  🌐 Project Page (coming soon)
+  &nbsp;·&nbsp;
+  <a href="https://huggingface.co/datasets/hkkkpang/EgoProbe">🤗 <strong>Dataset</strong></a>
+</p>
 
 ![EgoProbe teaser showing a target event, similar intervening events, and the Base and Echo tasks](assets/teaser.png)
 
