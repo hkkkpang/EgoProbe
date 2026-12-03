@@ -12,7 +12,7 @@ from evaluation.adapters.streaming_vlm.adapter import StreamingVLMAdapter
 class EntrypointTests(unittest.TestCase):
     def test_public_commands_need_no_model_for_help(self):
         for module in ('run_eval', 'score_results', 'data.egolife_index', 'data.validate_package',
-                       'adapters.gpt', 'adapters.gemini'):
+                       'adapters.gpt', 'adapters.gemini', 'adapters.eventmemagent.launch'):
             with self.subTest(module=module):
                 result = subprocess.run(
                     [sys.executable, '-m', 'evaluation.'+module, '--help'],
