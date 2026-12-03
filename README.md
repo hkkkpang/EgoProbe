@@ -130,6 +130,8 @@ If you find EgoProbe useful for your research, please cite our paper:
 
 ## License
 
-Obtain source videos from their original providers and follow the applicable terms for source videos and annotations. [Ego4D access terms](https://ego4d-data.org/docs/start-here/) · [QaEgo4D access terms](https://github.com/lbaermann/qaego4d#using-the-dataset) · [EgoLife dataset card](https://huggingface.co/datasets/lmms-lab/EgoLife)
+The EgoProbe evaluation code is released under the [MIT License](LICENSE).
 
-Licensing for the EgoProbe evaluation code and benchmark annotations is pending.
+See the [EgoProbe dataset card](https://huggingface.co/datasets/hkkkpang/EgoProbe) for the benchmark annotations.
+
+Obtain source videos from their original providers and follow the applicable terms for source videos and annotations. [Ego4D access terms](https://ego4d-data.org/docs/start-here/) · [QaEgo4D access terms](https://github.com/lbaermann/qaego4d#using-the-dataset) · [EgoLife dataset card](https://huggingface.co/datasets/lmms-lab/EgoLife)
