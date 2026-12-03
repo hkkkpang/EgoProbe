@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2610.17128">📄 <strong>Paper</strong></a>
   &nbsp;·&nbsp;
-  🌐 Project Page (coming soon)
+  <a href="https://egoprobe.github.io/">🌐 <strong>Project Page</strong></a>
   &nbsp;·&nbsp;
   <a href="https://huggingface.co/datasets/hkkkpang/EgoProbe">🤗 <strong>Dataset</strong></a>
 </p>
