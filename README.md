@@ -54,7 +54,7 @@ EgoProbe/
 └── assets/                # Figures used in the README
 ```
 
-If you already have model repositories or weights elsewhere, point your configuration to those paths.
+Place model source checkouts under `evaluation/models/repos/` and downloaded checkpoints under `evaluation/models/weights/` using the subdirectory names in your model configuration. If you already have model repositories or weights elsewhere, point your configuration to those paths.
 
 ## Evaluation
 
