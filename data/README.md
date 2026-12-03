@@ -1,6 +1,6 @@
 # Prepare EgoProbe data for evaluation
 
-Run the commands below from the repository root with Python 3.10 or newer. A full evaluation uses one benchmark package and source videos from both QaEgo4D and EgoLife. You can also evaluate either source on its own.
+Run the commands below from the repository root with Python 3.10 or newer. A full evaluation uses one benchmark package and locally stored Ego4D and EgoLife videos. You can also evaluate either source on its own.
 
 ## 1. Download the benchmark package
 
