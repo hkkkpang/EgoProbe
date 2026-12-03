@@ -50,7 +50,25 @@ For a local model, choose a [model configuration](evaluation/configs/) and set i
 python -m evaluation.run_eval --config evaluation/configs/your_model.json
 ```
 
-`--config` tells the runner which model, data, and tasks to use. The full configurations cover both data sources and all three task groups. Set `selection.source` to `qaego4d` or `egolife` to run one source. The runner saves `predictions.jsonl` in the directory set by `output_dir`.
+`--config` specifies the model, data paths, and tasks. A full run covers both data sources and evaluates Base single-turn, Echo single-turn, and Echo two-turn tasks in one run. Each task has an isolated answer context, even when several tasks share the same video observations. The two turns of a dialogue share that dialogue's history.
+
+**Run a subset.** Copy your model configuration within `evaluation/configs/` and set `selection.subset` and `selection.qa_format` in the copy.
+
+| Tasks to run | `selection.subset` | `selection.qa_format` |
+| --- | --- | --- |
+| Base only | `clean` | `single_turn` |
+| Echo only, both formats | `occurrence` | `mixed` |
+| Echo single-turn only | `occurrence` | `single_turn` |
+| Echo two-turn only | `occurrence` | `multi_turn` |
+| Base and Echo single-turn | `all` | `single_turn` |
+
+To run both Echo formats, save a configuration with `occurrence` and `mixed` as `evaluation/configs/echo_only.json` and pass it to the runner.
+
+```bash
+python -m evaluation.run_eval --config evaluation/configs/echo_only.json --output-dir runs/echo_only
+```
+
+Set `selection.source` to `qaego4d` or `egolife` to restrict the run to one data source. The runner saves `predictions.jsonl` in the configured `output_dir` or the directory passed with `--output-dir`.
 
 See the corresponding [adapter directory](evaluation/adapters/) for model-specific setup and API run and scoring commands.
 
