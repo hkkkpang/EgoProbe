@@ -56,4 +56,4 @@ The [overlap resolution](egolife_overlap_resolutions_v1.json) keeps the longer o
 
 ## 3. Check the evaluation configuration
 
-If you store the benchmark files, videos, or EgoLife index elsewhere, update `package_path`, `media_roots`, and `media_index_path` as needed. Relative paths are resolved from the configuration file. See the [Quickstart](../README.md#quickstart) to check the setup and run evaluation.
+If you store the benchmark files, videos, or EgoLife index elsewhere, update `package_path`, `media_roots`, and `media_index_path` as needed. Relative paths are resolved from the configuration file. See [Run evaluation](../README.md#2-run-evaluation) for the evaluation commands.
