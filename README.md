@@ -114,7 +114,7 @@ EgoProbe builds on Ego4D videos and narrations, the corresponding QaEgo4D questi
 
 ## Citation
 
-If you use EgoProbe in your research, please cite the paper.
+If you find EgoProbe useful for your research, please cite our paper:
 
 ```bibtex
 @misc{pang2026egoprobe,
