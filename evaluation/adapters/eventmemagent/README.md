@@ -1,16 +1,19 @@
 # EventMemAgent
 
-The [evaluation configuration](../../configs/eventmemagent.json) uses the paper's
-incremental streaming setup for QaEgo4D and EgoLife. The policy uses a 65,536-token
-context, `gpu_memory_utilization=0.38`, and `max_num_seqs=1`.
+1. Follow the [upstream installation instructions](https://github.com/lingcco/EventMemAgent/blob/203e635b4663734716cd509fd47f9131933f3a37/docs/INSTALL.md). In the [evaluation configuration](../../configs/eventmemagent.json), set `model.upstream_path`, `model.checkpoint_path`, and `model.embedding_checkpoint_path` to the local EventMemAgent checkout, [EventMemAgent-8B weights](https://huggingface.co/lingcco/EventMemAgent-8B), and [Qwen3-Embedding-0.6B weights](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B).
+2. Connect to the captioning, OCR, and detection services. The default configuration uses local ports `8000`, `8089`, and `8090`. If you already have the services running, use their URLs in `model.eventmemagent`. See below for the URL fields and local startup commands.
 
-## Set up the models
+With the [benchmark data and media](../../../data/README.md) prepared, run from
+the EgoProbe root.
 
-Follow the [upstream installation instructions](https://github.com/lingcco/EventMemAgent/blob/203e635b4663734716cd509fd47f9131933f3a37/docs/INSTALL.md).
-The commands below use the vLLM 0.11.0 flags from the paper runs. Place the upstream
-checkout at `evaluation/models/upstream/EventMemAgent` and put `EventMemAgent-8B`
-and `Qwen3-Embedding-0.6B` in `evaluation/models/weights/`, using the directory
-names in the config.
+```bash
+python -m evaluation.run_eval --config evaluation/configs/eventmemagent.json
+```
+
+<details>
+<summary>Start the services locally</summary>
+
+The paper runs used vLLM 0.11.0. The supplied configuration uses a 65,536-token policy context, `gpu_memory_utilization=0.38`, and `max_num_seqs=1`.
 
 From the EgoProbe root, set these paths in each service terminal. Adjust them if
 you installed the checkout or weights elsewhere.
@@ -35,7 +38,7 @@ hf download IDEA-Research/grounding-dino-base \
   --local-dir "$EVENTMEM_WEIGHTS/grounding-dino-base"
 ```
 
-## Start the services
+### Start the services
 
 Run each service in its own terminal with the EventMemAgent environment active.
 The paper ran the services and policy on one 80 GB GPU. For that layout, start
@@ -70,7 +73,7 @@ python -m vllm.entrypoints.openai.api_server \
   --limit-mm-per-prompt '{"image":64,"video":1}'
 ```
 
-## Connect and run
+### Check the endpoints
 
 The default endpoints match the commands above. If you use other hosts or ports,
 update these keys under `model.eventmemagent` in the evaluation config.
@@ -95,9 +98,4 @@ evaluation environment. If you deploy other checkpoints, update the three
 `*_revision` fields to record the versions actually served. `caption_model` must
 match the name returned by `/v1/models`.
 
-With the [benchmark data and media](../../../data/README.md) prepared, run from
-the EgoProbe root.
-
-```bash
-python -m evaluation.run_eval --config evaluation/configs/eventmemagent.json
-```
+</details>
