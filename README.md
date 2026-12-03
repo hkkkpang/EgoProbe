@@ -34,7 +34,7 @@ The release contains **2,366 distinct QA items** and **3,595 evaluation tasks** 
 - **EgoProbe-Base** contains 1,137 single-turn questions. It tests long-range recall when no related events occur between the target event and the question.
 - **EgoProbe-Echo** contains 1,229 single-turn questions and 1,229 paired two-turn dialogues. It tests whether models can recall details of a specific event when similar experiences intervene. Some incorrect options describe details from those related events. In the dialogue, a Yes answer to the first question triggers a follow-up about a detail from the target event.
 
-**Human verification.** Two annotators independently reviewed each QA item and its supporting video evidence, including both turns of each Echo dialogue. A third annotator resolved disagreements. Reviewers checked that the question clearly identifies the target event, that the video supports a unique correct answer, and that Echo distractors match their annotated related events. Corrections were rechecked before inclusion, and items with unresolved issues were excluded.
+Every QA item in the release was verified by human annotators.
 
 ## Evaluation
 
