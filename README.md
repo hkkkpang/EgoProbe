@@ -27,7 +27,7 @@ Paper · Project Page · Dataset
 
 ## Overview
 
-EgoProbe evaluates how far back models can remember and how precisely they can recall a particular event while processing a first-person video stream.
+EgoProbe is a benchmark for memory in egocentric streaming video, measuring **how far** back models can remember and **how exact** their recall of a specific event is.
 
 - **EgoProbe-Base** measures long-range recall when no related events occur between the target event and the question.
 - **EgoProbe-Echo** measures whether models can recall the details of the target event when similar experiences intervene. Its answer choices include details from related events. In the two-turn setting, the first question asks whether the event happened. A Yes answer triggers a follow-up about a detail from the target event.
