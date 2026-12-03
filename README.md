@@ -27,10 +27,14 @@ Paper · Project Page · Dataset
 
 ## Overview
 
-EgoProbe is a benchmark for memory in egocentric streaming video, measuring **how far** back models can remember and **how exact** their recall of a specific event is.
+EgoProbe is a benchmark for memory in egocentric streaming video, measuring **how far** back models can remember and **how exact** their recall of a specific event is. Models observe the video in chronological order and receive each question at its designated query time. The benchmark draws on QaEgo4D and EgoLife, with recall intervals ranging from about half a minute to nearly six days.
 
-- **EgoProbe-Base** measures long-range recall when no related events occur between the target event and the question.
-- **EgoProbe-Echo** measures whether models can recall the details of the target event when similar experiences intervene. Its answer choices include details from related events. In the two-turn setting, the first question asks whether the event happened. A Yes answer triggers a follow-up about a detail from the target event.
+The release contains **2,366 distinct QA items** and **3,595 evaluation tasks** across two subsets.
+
+- **EgoProbe-Base** contains 1,137 single-turn questions. It tests long-range recall when no related events occur between the target event and the question.
+- **EgoProbe-Echo** contains 1,229 single-turn questions and 1,229 paired two-turn dialogues. It tests whether models can recall details of a specific event when similar experiences intervene. Some incorrect options describe details from those related events. In the dialogue, a Yes answer to the first question triggers a follow-up about a detail from the target event.
+
+**Human verification.** Two annotators independently reviewed each QA item and its supporting video evidence, including both turns of each Echo dialogue. A third annotator resolved disagreements. Reviewers checked that the question clearly identifies the target event, that the video supports a unique correct answer, and that Echo distractors match their annotated related events. Corrections were rechecked before inclusion, and items with unresolved issues were excluded.
 
 ## Evaluation
 
