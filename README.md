@@ -46,10 +46,15 @@ EgoProbe/
 │   ├── configs/           # Model configurations
 │   ├── core/              # Shared evaluation logic
 │   ├── data/              # Benchmark loading and media indexing
+│   ├── models/            # Created locally during model setup
+│   │   ├── upstream/      # Upstream model repositories
+│   │   └── weights/       # Model checkpoints
 │   ├── run_eval.py        # Run evaluation
 │   └── score_results.py   # Score predictions
 └── assets/                # Figures used in the README
 ```
+
+If you already have model repositories or weights elsewhere, point your configuration to those paths.
 
 ## Evaluation
 
