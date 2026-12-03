@@ -95,11 +95,3 @@ The public package uses the published task list for eligibility. The runner proj
 The runner records `run_manifest.json` and `predictions.jsonl`. The scorer uses the run manifest to score the fixed task list against the configured package. A dialogue counts toward end-to-end accuracy when both R1 and R2 are correct. The scorer reports conditional R2 accuracy separately.
 
 For a joint run, `scores.json` reports pooled results by QA format and subset, results for each source under `by_source`, and equal-source averages under `macro` and `macro_by_subset`. Scores stay separate for single-turn and multi-turn QA.
-
-## CPU checks
-
-Install NumPy, Pillow, and PyTorch to run the included CPU tests. The tests create synthetic packages and exercise task selection, dialogue isolation, checkpoint recovery, prefix execution, and scoring. Provider SDK compatibility checks run when their SDKs are installed.
-
-```bash
-python -B -m unittest discover -s evaluation/tests -q
-```
