@@ -1,0 +1,4 @@
+# Install only in a dedicated API environment; no GPU/model environment upgrades.
+openai>=2.0,<3
+av>=14,<17
+Pillow>=10,<13

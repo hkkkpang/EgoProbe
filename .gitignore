@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.venv/
+local/
+runs/
+/data/benchmark/
+/data/videos/
+/data/indexes/
+/evaluation/models/

@@ -1,0 +1,36 @@
+{
+  "package_path": "../../data/benchmark",
+  "output_dir": "../../runs/internvl35",
+  "media_roots": {
+    "qaego4d_video": "../../data/videos/qaego4d_video",
+    "egolife_video": "../../data/videos/egolife_video"
+  },
+  "selection": {
+    "source": "all",
+    "subset": "all",
+    "qa_format": "mixed",
+    "sample_ids": [],
+    "limit": null,
+    "allow_provisional": true
+  },
+  "protocol": {
+    "mode": "offline_prefix",
+    "clock_exposure": "none"
+  },
+  "model": {
+    "adapter": "internvl35",
+    "upstream_path": "../adapters/internvl35",
+    "checkpoint_path": "../models/weights/InternVL3_5-8B",
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "attention_backend": "flash_attention_2",
+    "seed": 0,
+    "offline": {
+      "num_frames": 128
+    }
+  },
+  "checkpoint": {
+    "enabled": false
+  },
+  "media_index_path": "../../data/indexes/egolife_media_index_v1.json"
+}

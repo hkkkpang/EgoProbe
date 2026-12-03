@@ -1,0 +1,20 @@
+{
+  "schema": "egolife_overlap_resolutions_v1",
+  "resolutions": [
+    {
+      "canonical_relative_path": "A1_JAKE/DAY4/DAY4_A1_JAKE_15295407.mp4",
+      "excluded_relative_path": "A1_JAKE/DAY4/DAY4_A1_JAKE_15295415.mp4",
+      "reason": "Near-duplicate visual content at the same nominal time; retain the longer clip.",
+      "evidence": {
+        "verification_date": "2026-09-16",
+        "method": "FFmpeg SSIM using frame-index alignment",
+        "ssim_all": 0.993589,
+        "canonical_duration_sec": 5.6,
+        "excluded_duration_sec": 5.2,
+        "canonical_frames": 112,
+        "excluded_frames": 104,
+        "frame_rate": "20/1"
+      }
+    }
+  ]
+}

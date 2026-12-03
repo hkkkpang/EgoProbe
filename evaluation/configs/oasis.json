@@ -1,0 +1,38 @@
+{
+  "package_path": "../../data/benchmark",
+  "output_dir": "../../runs/oasis",
+  "media_roots": {
+    "qaego4d_video": "../../data/videos/qaego4d_video",
+    "egolife_video": "../../data/videos/egolife_video"
+  },
+  "selection": {
+    "source": "all",
+    "subset": "all",
+    "qa_format": "mixed",
+    "sample_ids": [],
+    "limit": null,
+    "allow_provisional": true
+  },
+  "protocol": {
+    "viewing_start_sec": 0,
+    "reset_per_task": false,
+    "clock_exposure": "native_event_time",
+    "mode": "strict_online_logical",
+    "tail_policy": "isolated_answer_branch"
+  },
+  "model": {
+    "adapter": "oasis",
+    "frame_cache_policy": "native_resized_uint8",
+    "upstream_path": "../models/upstream/OASIS",
+    "checkpoint_path": "../models/weights/Qwen3-VL-8B-Instruct",
+    "embedding_checkpoint_path": "../models/weights/Qwen3-Embedding-0.6B",
+    "device": "cuda:0"
+  },
+  "checkpoint": {
+    "enabled": true,
+    "interval_sec": 1800,
+    "keep_last": 2,
+    "keep_final_for_audit": false
+  },
+  "media_index_path": "../../data/indexes/egolife_media_index_v1.json"
+}

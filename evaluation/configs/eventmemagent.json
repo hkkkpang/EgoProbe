@@ -1,0 +1,54 @@
+{
+  "package_path": "../../data/benchmark",
+  "output_dir": "../../runs/eventmemagent",
+  "media_roots": {
+    "qaego4d_video": "../../data/videos/qaego4d_video",
+    "egolife_video": "../../data/videos/egolife_video"
+  },
+  "selection": {
+    "source": "all",
+    "subset": "all",
+    "qa_format": "mixed",
+    "sample_ids": [],
+    "limit": null,
+    "allow_provisional": true
+  },
+  "protocol": {
+    "mode": "native_event_memory_stream",
+    "clock_exposure": "native_event_time"
+  },
+  "model": {
+    "adapter": "eventmemagent",
+    "upstream_path": "../models/upstream/EventMemAgent",
+    "checkpoint_path": "../models/weights/EventMemAgent-8B",
+    "embedding_checkpoint_path": "../models/weights/Qwen3-Embedding-0.6B",
+    "attention_backend": "native",
+    "max_new_tokens": 16384,
+    "seed": 0,
+    "eventmemagent": {
+      "max_assistant_turns": 10,
+      "temperature": 0.0,
+      "tensor_parallel_size": 1,
+      "gpu_memory_utilization": 0.38,
+      "max_num_seqs": 1,
+      "mm_processor_cache_gb": 0.0,
+      "caption_api_base": "http://127.0.0.1:8000/v1",
+      "caption_model": "Qwen3-VL-4B-Instruct",
+      "caption_revision": "Qwen/Qwen3-VL-4B-Instruct@ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "ocr_api_url": "http://127.0.0.1:8089/ocr",
+      "ocr_revision": "prithivMLmods/DeepSeek-OCR-Latest-BF16.I64@244823a4cf4089862aab71ce1d4883253ac4b88f",
+      "detection_api_url": "http://127.0.0.1:8090/detect",
+      "detection_revision": "IDEA-Research/grounding-dino-base@12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+      "memory_construction": "incremental_stream_v1",
+      "caption_input_policy": "official_preprocess_resize",
+      "max_model_len": 65536
+    }
+  },
+  "checkpoint": {
+    "enabled": true,
+    "interval_sec": 1800,
+    "keep_last": 1,
+    "keep_final_for_audit": false
+  },
+  "media_index_path": "../../data/indexes/egolife_media_index_v1.json"
+}

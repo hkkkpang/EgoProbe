@@ -1,0 +1,36 @@
+{
+  "package_path": "../../data/benchmark",
+  "output_dir": "../../runs/videochat_flash",
+  "media_roots": {
+    "qaego4d_video": "../../data/videos/qaego4d_video",
+    "egolife_video": "../../data/videos/egolife_video"
+  },
+  "selection": {
+    "source": "all",
+    "subset": "all",
+    "qa_format": "mixed",
+    "sample_ids": [],
+    "limit": null,
+    "allow_provisional": true
+  },
+  "protocol": {
+    "mode": "offline_prefix",
+    "clock_exposure": "native_recorded_time"
+  },
+  "model": {
+    "adapter": "videochat_flash",
+    "upstream_path": "../models/upstream/VideoChat-Flash",
+    "checkpoint_path": "../models/weights/VideoChat-Flash-Qwen2-7B_res448",
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "attention_backend": "flash_attention_2",
+    "seed": 0,
+    "offline": {
+      "num_frames": 512
+    }
+  },
+  "checkpoint": {
+    "enabled": false
+  },
+  "media_index_path": "../../data/indexes/egolife_media_index_v1.json"
+}

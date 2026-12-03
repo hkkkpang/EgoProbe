@@ -1,0 +1,59 @@
+{
+  "package_path": "../../data/benchmark",
+  "output_dir": "../../runs/streaming_vlm",
+  "media_roots": {
+    "qaego4d_video": "../../data/videos/qaego4d_video",
+    "egolife_video": "../../data/videos/egolife_video"
+  },
+  "selection": {
+    "source": "all",
+    "subset": "all",
+    "qa_format": "mixed",
+    "sample_ids": [],
+    "limit": null,
+    "allow_provisional": true
+  },
+  "protocol": {
+    "viewing_start_sec": 0,
+    "reset_per_task": false,
+    "clock_exposure": "native_chunk_time",
+    "mode": "strict_online_logical",
+    "tail_policy": "isolated_answer_branch"
+  },
+  "model": {
+    "adapter": "streaming_vlm",
+    "upstream_path": "../models/upstream/StreamingVLM",
+    "checkpoint_path": "../models/weights/StreamingVLM",
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "attention_backend": "flash_attention_2",
+    "max_new_tokens": 8,
+    "seed": 0,
+    "streaming": {
+      "observation_max_new_tokens": 20,
+      "observation_do_sample": true,
+      "observation_temperature": 0.9,
+      "observation_repetition_penalty": 1.05,
+      "window_size": 16,
+      "text_sink": 512,
+      "text_sliding_window": 512,
+      "text_round": 16,
+      "pos_mode": "shrink"
+    },
+    "video_input": {
+      "fps": 2.0,
+      "chunk_duration_sec": 1.0,
+      "preprocessing": "native",
+      "chunk_policy": "sampled_frames",
+      "tail_policy": "repeat_last_temporal_patch"
+    },
+    "answer_mode": "option_logits"
+  },
+  "checkpoint": {
+    "enabled": true,
+    "interval_sec": 1800,
+    "keep_last": 2,
+    "keep_final_for_audit": false
+  },
+  "media_index_path": "../../data/indexes/egolife_media_index_v1.json"
+}

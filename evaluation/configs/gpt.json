@@ -1,0 +1,43 @@
+{
+  "media_cache_root": "../../local/api/shared_full_v3",
+  "package_path": "../../data/benchmark",
+  "output_dir": "../../runs/gpt",
+  "media_roots": {
+    "qaego4d_video": "../../data/videos/qaego4d_video",
+    "egolife_video": "../../data/videos/egolife_video"
+  },
+  "selection": {
+    "source": "all",
+    "subset": "all",
+    "qa_format": "mixed",
+    "sample_ids": [],
+    "limit": null,
+    "allow_provisional": true
+  },
+  "media": {
+    "num_frames": 128,
+    "max_side": 448,
+    "jpeg_quality": 95
+  },
+  "model": {
+    "provider": "openai",
+    "id": "gpt-5.6-sol",
+    "parameters": {
+      "max_completion_tokens": 8192
+    },
+    "image_detail": "high"
+  },
+  "execution": {
+    "mode": "sync",
+    "max_requests": null
+  },
+  "estimate": {
+    "image_tokens": 236,
+    "input_per_million": 4,
+    "output_per_million": 20,
+    "text_tokens": 1000,
+    "output_tokens": 1024,
+    "r2_rate": 0.6
+  },
+  "media_index_path": "../../data/indexes/egolife_media_index_v1.json"
+}

@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/mit-han-lab/streaming-vlm",
+  "revision": "a940d8cbfa14eefe651b7f4adeb81825c28cc6c6",
+  "downloaded_on": "2026-09-17",
+  "source_modified": true,
+  "license": "LICENSE.upstream",
+  "note": "kv_management.py contains the original KV helpers extracted from streaming_vlm/inference/inference.py at the recorded upstream revision. The function bodies match that revision."
+}
