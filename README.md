@@ -36,6 +36,21 @@ The release contains **2,366 distinct QA items** and **3,595 evaluation tasks** 
 
 Every QA item in the release was verified by human annotators.
 
+## Repository structure
+
+```text
+EgoProbe/
+├── data/                  # Dataset download and source video setup
+├── evaluation/
+│   ├── adapters/          # Model integrations and setup guides
+│   ├── configs/           # Model configurations
+│   ├── core/              # Shared evaluation logic
+│   ├── data/              # Benchmark loading and media indexing
+│   ├── run_eval.py        # Run evaluation
+│   └── score_results.py   # Score predictions
+└── assets/                # Figures used in the README
+```
+
 ## Evaluation
 
 ### 1. Prepare the data
