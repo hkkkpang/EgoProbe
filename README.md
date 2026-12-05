@@ -116,7 +116,7 @@ python -m evaluation.score_results score --run-dir runs/my_model
 
 ## Acknowledgments
 
-EgoProbe builds on Ego4D videos and narrations, the corresponding QaEgo4D question-answer annotations, and week-long recordings and annotations from EgoLife. We thank the teams behind these datasets for making their work available to the research community. [Ego4D](https://ego4d-data.org/) · [QaEgo4D](https://github.com/lbaermann/qaego4d#using-the-dataset) · [EgoLife](https://huggingface.co/datasets/lmms-lab/EgoLife)
+We thank the Ego4D team for the videos and narrations, the QaEgo4D team for the corresponding QA annotations, and the EgoLife team for the week-long recordings and annotations. [Ego4D](https://ego4d-data.org/) · [QaEgo4D](https://github.com/lbaermann/qaego4d#using-the-dataset) · [EgoLife](https://huggingface.co/datasets/lmms-lab/EgoLife)
 
 ## Citation
 
