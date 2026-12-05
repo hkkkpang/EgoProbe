@@ -1,5 +1,7 @@
 # Model setup
 
+Local evaluation uses PyAV for video decoding. Install it with `python -m pip install av` if needed.
+
 For local models, use the following paths from the repository root.
 
 - `evaluation/models/repos/` holds model source repositories that you clone.

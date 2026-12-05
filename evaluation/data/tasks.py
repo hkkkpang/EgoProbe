@@ -128,6 +128,12 @@ def prepare_tasks(config):
         path = (root / relative_path).resolve()
         if not path.is_relative_to(root):
             raise ValueError('Media path escapes its configured root')
+        if public_release and not path.is_file():
+            official_path = (root / 'v1' / 'full_scale' / relative_path).resolve()
+            if official_path.is_file():
+                if not official_path.is_relative_to(root):
+                    raise ValueError('Media path escapes its configured root')
+                path = official_path
         tasks.append(Task(q['sample_id'], q['stream_id'], q['query_time_sec'], path,
                           duration, projection['question'], projection['options'],
                           turns if multi else (), yes_id))

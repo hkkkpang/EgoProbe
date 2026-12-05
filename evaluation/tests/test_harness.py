@@ -387,7 +387,7 @@ class HarnessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'identity mismatch'):
             run(self.config, resume=True, adapter=RecordingAdapter(), media_factory=fake_media)
 
-    def test_public_package_without_manifest_can_run_resume_and_score(self):
+    def _public_package_fixture(self):
         package = Path(self.config['package_path'])
         questions, annotations, streams, metadata = load_package(package)
         questions[0]['subset'] = 'echo'
@@ -399,6 +399,11 @@ class HarnessTests(unittest.TestCase):
         manifest_path.write_text(json.dumps({**metadata, 'package_format': 'egoprobe_release',
                                              'counts': {'tasks': 999}}))
         self.config['media_roots'] = {'qaego4d_video': str(self.root/'videos')}
+        return manifest_path
+
+    def test_public_package_without_manifest_can_run_resume_and_score(self):
+        manifest_path = self._public_package_fixture()
+        package = manifest_path.parent
         with contextlib.redirect_stdout(io.StringIO()):
             run(self.config, adapter=RecordingAdapter(), media_factory=fake_media)
         run_manifest_path = self.root/'run/run_manifest.json'
@@ -413,6 +418,28 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result['attempted'], 0)
         self.assertEqual(json.loads(run_manifest_path.read_text())['run_id'], run_id)
         self.assertEqual(score_run(self.root/'run', write=False)['correct'], 1)
+
+    def test_public_qaego4d_finds_flat_and_official_video_layouts(self):
+        self._public_package_fixture().unlink()
+        root = self.root/'videos'
+        flat = root/'video1.mp4'
+        official = root/'v1/full_scale/video1.mp4'
+        self.assertEqual(self.task().video_path, flat)
+        official.parent.mkdir(parents=True)
+        official.touch()
+        self.assertEqual(self.task().video_path, official)
+        flat.touch()
+        self.assertEqual(self.task().video_path, flat)
+
+    def test_public_qaego4d_rejects_official_paths_outside_the_media_root(self):
+        self._public_package_fixture().unlink()
+        official = self.root/'videos/v1/full_scale/video1.mp4'
+        official.parent.mkdir(parents=True)
+        outside = self.root/'outside.mp4'
+        outside.touch()
+        official.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, 'Media path escapes its configured root'):
+            self.task()
 
     def test_local_run_does_not_read_model_files_for_identity(self):
         upstream, weights, auxiliary = (self.root/name for name in ('upstream', 'weights', 'auxiliary'))
