@@ -387,13 +387,21 @@ class HarnessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'identity mismatch'):
             run(self.config, resume=True, adapter=RecordingAdapter(), media_factory=fake_media)
 
-    def _public_package_fixture(self):
+    def _public_package_fixture(self, *, public_labels=False, json_array=False):
         package = Path(self.config['package_path'])
         questions, annotations, streams, metadata = load_package(package)
         questions[0]['subset'] = 'echo'
+        if public_labels:
+            annotations[0]['context']['subset'] = 'echo'
+            del annotations[0]['context']['condition_basis']
         streams[0]['duration_sec'] = 3
         for name, data in zip(('questions', 'annotations', 'streams'), (questions, annotations, streams)):
-            (package/f'{name}.jsonl').write_text(json.dumps(data[0])+'\n')
+            jsonl = package / f'{name}.jsonl'
+            if json_array:
+                (package / f'{name}.json').write_text(json.dumps(data))
+                jsonl.unlink()
+            else:
+                jsonl.write_text(json.dumps(data[0])+'\n')
 
         manifest_path = package/'manifest.json'
         manifest_path.write_text(json.dumps({**metadata, 'package_format': 'egoprobe_release',
@@ -402,7 +410,7 @@ class HarnessTests(unittest.TestCase):
         return manifest_path
 
     def test_public_package_without_manifest_can_run_resume_and_score(self):
-        manifest_path = self._public_package_fixture()
+        manifest_path = self._public_package_fixture(public_labels=True, json_array=True)
         package = manifest_path.parent
         with contextlib.redirect_stdout(io.StringIO()):
             run(self.config, adapter=RecordingAdapter(), media_factory=fake_media)

@@ -6,7 +6,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from evaluation.data.package import digest
+from evaluation.data.package import digest, package_record_paths
 from evaluation.data.tasks import prepare_tasks
 from evaluation.data.egolife_index import SegmentedVideo, required_paths
 from . import media
@@ -40,14 +40,14 @@ def record_runtime(store, config):
     atomic(manifest_path, manifest)
 
 
-def identity(config, tasks):
+def identity(config, tasks, package_format):
     c = copy.deepcopy(config)
     c.pop('output_dir')
-    package = Path(c['package_path'])
+    record_paths = package_record_paths(c['package_path'], package_format)
     index_hash = next((task.video_path.index_sha256 for task in tasks
                        if isinstance(task.video_path, SegmentedVideo)), None)
     return {'config': c, 'selected_ids': [t.sample_id for t in tasks],
-            'package_files': {p.name: digest(p) for p in sorted(package.glob('*.jsonl'))},
+            'package_files': {p.name: digest(p) for p in record_paths},
             'api_code': code_inventory(), 'harness_files': code_inventory(),
             'model_files': {'api_input_contract': signature({'media': c['media'], 'model': c['model'],
                             'execution_mode': c['execution']['mode']})},
@@ -59,10 +59,10 @@ def identity(config, tasks):
 
 
 def prepare(store, config):
-    tasks, selection, _ = prepare_tasks(config)
+    tasks, selection, manifest = prepare_tasks(config)
     if not tasks:
         raise ValueError('No eligible tasks selected')
-    ident = identity(config, tasks)
+    ident = identity(config, tasks, manifest.get('package_format'))
     if store.data is not None:
         saved = check(store, config, require_complete=False)
         if saved['selected_ids'] != ident['selected_ids'] or saved['media_inventory'] != ident['media_inventory']:

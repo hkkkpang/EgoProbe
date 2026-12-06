@@ -221,6 +221,22 @@ class EgoLifeMediaTests(unittest.TestCase):
         self.assertEqual([e[1] for e in adapter.events if e[0] == 'answer'], [[0.], [0., 1., 86400.]])
         self.assertEqual(adapter.state, [0., 1.])
 
+    def test_public_egolife_uses_stream_coordinate_system(self):
+        self.build()
+        config = self.package()
+        questions, annotations, streams, _ = load_package(config['package_path'])
+        for question, annotation in zip(questions, annotations):
+            question.pop('coordinate_system')
+            question['subset'] = annotation['context']['subset'] = 'echo'
+        public_package = self.root / 'public_package'
+        public_package.mkdir()
+        for name, records in (('questions', questions), ('annotations', annotations), ('streams', streams)):
+            (public_package / f'{name}.json').write_text(json.dumps(records), encoding='utf-8')
+        config.update(package_path=str(public_package), media_roots={'egolife_video': str(self.root)})
+
+        tasks, _, _ = prepare_tasks(config)
+        self.assertEqual([task.query_time_sec for task in tasks], [0.5, 86400.5])
+
     def test_segmented_run_resume_after_index_report_change(self):
         self.build(); config = self.package()
         with contextlib.redirect_stdout(io.StringIO()):

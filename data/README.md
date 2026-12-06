@@ -4,10 +4,10 @@ Run the commands below from the repository root with Python 3.10 or newer. A ful
 
 ## 1. Download the benchmark package
 
-Download `questions.jsonl`, `annotations.jsonl`, and `streams.jsonl` into `data/benchmark/`. These three files are sufficient. A `manifest.json` is optional.
+Download `questions.json`, `annotations.json`, and `streams.json` into `data/benchmark/`. These three files are sufficient. A `manifest.json` is optional.
 
 ```bash
-hf download hkkkpang/EgoProbe questions.jsonl annotations.jsonl streams.jsonl \
+hf download hkkkpang/EgoProbe questions.json annotations.json streams.json \
   --repo-type dataset --local-dir data/benchmark
 python3 -m evaluation.data.validate_package data/benchmark
 ```
@@ -18,7 +18,7 @@ The validation command checks the files and prints the task counts. The [Hugging
 
 ### QaEgo4D
 
-The benchmark uses full Ego4D videos. Each `qaego4d` row in `streams.jsonl` identifies one video by its `source_stream_id`. The default `media_roots.qaego4d_video` is `data/videos/qaego4d_video/`. The evaluator looks for each `<UID>.mp4` directly inside that directory, then under its `v1/full_scale/` subdirectory.
+The benchmark uses full Ego4D videos. Each `qaego4d` row in `streams.json` identifies one video by its `source_stream_id`. The default `media_roots.qaego4d_video` is `data/videos/qaego4d_video/`. The evaluator looks for each `<UID>.mp4` directly inside that directory, then under its `v1/full_scale/` subdirectory.
 
 If you need to download them, obtain Ego4D access, save the required UIDs, and pass the list to the Ego4D CLI. [Ego4D access](https://ego4d-data.org/docs/start-here/) · [Ego4D download CLI](https://ego4d-data.org/docs/CLI/)
 
@@ -27,8 +27,8 @@ python3 - <<'PY' > data/qaego4d_uids.txt
 import json
 from pathlib import Path
 
-with Path("data/benchmark/streams.jsonl").open(encoding="utf-8") as source:
-    streams = [json.loads(line) for line in source if line.strip()]
+with Path("data/benchmark/streams.json").open(encoding="utf-8") as source:
+    streams = json.load(source)
 uids = {row["source_stream_id"] for row in streams if row["source_dataset"] == "qaego4d"}
 print(*sorted(uids), sep="\n")
 PY

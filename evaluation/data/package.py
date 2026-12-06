@@ -10,6 +10,8 @@ from collections import Counter
 from pathlib import Path
 
 PUBLIC_PACKAGE_FORMAT = 'egoprobe_release'
+PUBLIC_TO_INTERNAL_SUBSET = {'base': 'clean', 'echo': 'occurrence'}
+JSONL_RECORD_FILES = ('questions.jsonl', 'annotations.jsonl', 'streams.jsonl')
 
 PROTOCOLS = {
     'multi_turn': {'on_yes': 'r2', 'on_no': 'end', 'new_video_between_rounds': False},
@@ -391,11 +393,23 @@ def public_counts(questions, annotations, streams):
         require(group in counts,
                 'Invalid public question subset or format. Internal packages require manifest.json.')
         require(q['stream_id'] in si, f"missing stream: {q['sample_id']}")
-        expected = 'clean' if q['subset'] == 'base' else 'occurrence'
-        require(ai[q['sample_id']]['context']['subset'] == expected,
+        subset = q['subset']
+        expected = PUBLIC_TO_INTERNAL_SUBSET[subset]
+        require(ai[q['sample_id']]['context']['subset'] in (subset, expected),
                 f"question/annotation subset mismatch: {q['sample_id']}")
         counts[group] += 1
     return {'tasks': len(qi), 'streams': len(si), **counts}
+
+
+def package_record_paths(path, package_format):
+    """Return the data files the evaluator reads, in package order."""
+    path = Path(path)
+    jsonl_paths = tuple(path / name for name in JSONL_RECORD_FILES)
+    if package_format == PUBLIC_PACKAGE_FORMAT:
+        json_paths = tuple(file.with_suffix('.json') for file in jsonl_paths)
+        if any(file.exists() for file in json_paths):
+            return json_paths
+    return jsonl_paths
 
 
 def load_package(path):
@@ -412,19 +426,33 @@ def load_package(path):
         manifest = json.loads(manifest_text)
         require(isinstance(manifest, dict), 'manifest.json must be an object')
 
-    files = ('questions.jsonl', 'annotations.jsonl', 'streams.jsonl')
-    if manifest.get('package_format') == PUBLIC_PACKAGE_FORMAT:
-        data = [list(rows(path / name)) for name in files]
+    package_format = manifest.get('package_format')
+    record_paths = package_record_paths(path, package_format)
+    if package_format == PUBLIC_PACKAGE_FORMAT:
+        if record_paths[0].suffix == '.json':
+            data = []
+            for file in record_paths:
+                records = json.loads(file.read_text(encoding='utf-8'))
+                require(isinstance(records, list), f'{file}: expected a JSON array')
+                data.append(records)
+        else:
+            data = [list(rows(file)) for file in record_paths]
+        questions, annotations, streams = data
         manifest['counts'] = public_counts(*data)
-        return (*data, manifest)
+        # Task selection and scoring use internal subset names.
+        for annotation in annotations:
+            context = annotation['context']
+            subset = context['subset']
+            context['subset'] = PUBLIC_TO_INTERNAL_SUBSET.get(subset, subset)
+        return questions, annotations, streams, manifest
 
-    require(set(files) <= set(manifest['output_files']), 'missing package file records')
+    require(set(JSONL_RECORD_FILES) <= set(manifest['output_files']), 'missing package file records')
     for name in manifest['output_files']:
         require(Path(name).name == name, 'unsafe package filename')
         require((path/name).is_file(), f'missing package file: {name}')
-    data = [list(rows(path / name)) for name in files]
-    for name, values in zip(files, data):
-        require(len(values) == manifest['output_files'][name]['record_count'], 'record count mismatch')
+    data = [list(rows(file)) for file in record_paths]
+    for file, values in zip(record_paths, data):
+        require(len(values) == manifest['output_files'][file.name]['record_count'], 'record count mismatch')
     validate(*data, manifest)
     require(statistics(*data) == manifest['counts'], 'statistics mismatch')
     return (*data, manifest)

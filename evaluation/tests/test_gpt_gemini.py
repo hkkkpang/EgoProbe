@@ -1,6 +1,7 @@
 """All fake-provider tests: no credentials, network, GPU, or billing."""
 import base64
 import copy
+import hashlib
 import io
 import json
 import tempfile
@@ -13,6 +14,7 @@ from PIL import Image
 from evaluation.core.remote_eval import runner, providers, media
 from evaluation.core.remote_eval.config import DEFAULTS, validate, load
 from evaluation.core.remote_eval.state import Store
+from evaluation.data.package import load_package
 from evaluation.tests.test_multi_turn import multi_package
 from evaluation.score_results import score_run
 
@@ -113,6 +115,41 @@ class APITests(unittest.TestCase):
                 self.assertNotIn('image_url', json.dumps(history[2]))
         self.assertNotIn('correct_option_id', json.dumps(p.bodies))
         self.assertNotIn('query_time', json.dumps(p.bodies))
+
+    def test_run_manifest_records_legacy_package_files(self):
+        package = Path(self.c['package_path'])
+        files = [package / name for name in ('questions.jsonl', 'annotations.jsonl', 'streams.jsonl')]
+        manifest = json.loads((self.s.root / 'run_manifest.json').read_text())
+        self.assertEqual(manifest['identity']['package_files'],
+                         {file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in files})
+
+    def test_run_manifest_records_json_files_for_both_providers(self):
+        questions, annotations, streams, _ = load_package(self.c['package_path'])
+        for question in questions:
+            question['subset'] = 'echo'
+        for annotation in annotations:
+            annotation['context']['subset'] = 'echo'
+        streams[0]['duration_sec'] = 3
+        package = self.root / 'public_package'
+        package.mkdir()
+        files = {}
+        for name, records in zip(('questions', 'annotations', 'streams'), (questions, annotations, streams)):
+            file = package / f'{name}.json'
+            file.write_text(json.dumps(records), encoding='utf-8')
+            (package / f'{name}.jsonl').write_text('unused old export\n', encoding='utf-8')
+            files[file.name] = hashlib.sha256(file.read_bytes()).hexdigest()
+
+        for provider, parameters in (('openai', {'max_completion_tokens': 8192}),
+                                     ('gemini', {'maxOutputTokens': 8192})):
+            with self.subTest(provider=provider):
+                c = copy.deepcopy(self.c)
+                c.update(package_path=str(package), output_dir=str(self.root / provider),
+                         media_roots={'qaego4d_video': str(self.root / 'videos')})
+                c['model'].update(provider=provider, parameters=parameters)
+                with Store(c['output_dir']) as store:
+                    runner.prepare(store, c)
+                    manifest = json.loads((store.root / 'run_manifest.json').read_text())
+                    self.assertEqual(manifest['identity']['package_files'], files)
 
     def test_no_stops_and_parse_error_never_retries(self):
         p = FakeProvider(answers=['B', 'ambiguous'])

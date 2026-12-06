@@ -102,7 +102,7 @@ def prepare_tasks(config):
         stream = si[q['stream_id']]
         if q['source_dataset'] == 'egolife':
             if (stream['source_stream_id'] != 'A1_JAKE' or stream['time_origin'] != 'DAY1_00:00:00'
-                    or q['coordinate_system'] != 'participant_global'):
+                    or stream['coordinate_system'] != 'participant_global'):
                 raise ValueError('Initial EgoLife reader requires A1_JAKE participant-global time')
             if not 0 <= q['query_time_sec'] <= ego_source.timeline_end_sec:
                 raise ValueError('Query outside EgoLife DAY1-DAY7 timeline')
